@@ -616,7 +616,7 @@ export default function SwapPage() {
                 </div>
               )}
 
-              <div className={selectingField ? "h-full p-4 sm:p-5" : "p-4 sm:p-5 space-y-4"}>
+              <div className={selectingField ? "h-full p-3 sm:p-5" : "p-3 sm:p-5 space-y-3 sm:space-y-4"}>
                 {selectingField ? (
                   <TokenSelector
                     context={selectingField}
@@ -632,15 +632,15 @@ export default function SwapPage() {
                   <>
                     {/* FROM/TO group with overlapping swap icon */}
                     <div className="relative">
-                      <div className="flex flex-col gap-[5%]">
-                        <div className="bg-white/5 border border-white/10 rounded-xl p-3 sm:p-4 min-h-[100px] sm:min-h-[150px]">
-                          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 h-full">
-                            <div className="w-full sm:w-auto flex-1">
+                      <div className="flex flex-col gap-3 sm:gap-[5%]">
+                        <div className="bg-white/5 border border-white/10 rounded-xl p-2.5 sm:p-4 min-h-[88px] sm:min-h-[150px]">
+                          <div className="flex items-start justify-between gap-3 h-full">
+                            <div className="flex-1 min-w-[150px] max-w-[65%]">
                               <div className="text-xs text-white/60 mb-2">From</div>
                               <button
                                 type="button"
                                 onClick={() => openTokenSelector("from")}
-                                className="w-full sm:w-auto flex items-center gap-3 rounded-lg px-2 py-1.5 text-left transition hover:bg-white/10"
+                                className="flex w-full sm:w-auto items-center gap-3 rounded-lg px-2 py-1.5 text-left transition hover:bg-white/10"
                               >
                                 <TokenAvatar
                                   token={fromToken}
@@ -657,50 +657,49 @@ export default function SwapPage() {
                                 </div>
                               </button>
                             </div>
-                            <div className="w-full sm:w-auto text-left sm:text-right self-end sm:self-auto">
+                            <div className="ml-auto flex w-auto min-w-[96px] max-w-[35%] flex-col items-end gap-1 text-right">
                               {isWalletConnected && (
-                                <div className="mb-1 flex items-center justify-between sm:justify-end gap-1 text-[11px] sm:text-xs text-white/60 mb-2">
-                                  <span className="sm:hidden">Balance:</span>
-                                  <div className="flex items-center gap-1">
-                                    <span className="hidden sm:inline">Balance: </span>
-                                    <span>{isFetchingBalance ? "…" : formattedWalletBalance ?? "--"}</span>
-                                    {walletBalanceNumber != null && (
-                                      <button
-                                        type="button"
-                                        onClick={() => setFromAmount(walletBalanceNumber.toString())}
-                                        className="rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-medium text-white/80 hover:border-primary hover:text-primary"
-                                      >
-                                        Max
-                                      </button>
-                                    )}
-                                  </div>
+                                <div className="flex items-center gap-1 text-[11px] sm:text-xs text-white/60">
+                                  <span className="whitespace-nowrap">Balance:</span>
+                                  <span>{isFetchingBalance ? "…" : formattedWalletBalance ?? "--"}</span>
+                                  {walletBalanceNumber != null && (
+                                    <button
+                                      type="button"
+                                      onClick={() => setFromAmount(walletBalanceNumber.toString())}
+                                      className="rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-medium text-white/80 hover:border-primary hover:text-primary"
+                                    >
+                                      Max
+                                    </button>
+                                  )}
                                 </div>
                               )}
-                              <input
-                                type="text"
-                                inputMode="decimal"
-                                value={fromAmount}
-                                onChange={(e) => handleFromAmountChange(e.target.value)}
-                                placeholder="0"
-                                className="w-full sm:w-28 text-left sm:text-right text-base sm:text-lg font-semibold bg-transparent outline-none text-white"
-                              />
-                              <div className="text-xs text-white/60 text-left sm:text-right mt-1">
-                                <div className={`truncate ${formattedFromUsd ? "text-white/80" : "text-white/40"}`}>
-                                  {formattedFromUsd ? `~$${withEllipsis(formattedFromUsd)}` : "0.00"}
+                              <div className="mt-7 flex flex-col items-end gap-1">
+                                <input
+                                  type="text"
+                                  inputMode="decimal"
+                                  value={fromAmount}
+                                  onChange={(e) => handleFromAmountChange(e.target.value)}
+                                  placeholder="0"
+                                  className="w-[110px] sm:w-28 text-right text-sm sm:text-lg font-semibold bg-transparent outline-none text-white"
+                                />
+                                <div className="text-[11px] sm:text-xs text-white/60">
+                                  <div className={`truncate ${formattedFromUsd ? "text-white/80" : "text-white/40"}`}>
+                                    {formattedFromUsd ? `~$${withEllipsis(formattedFromUsd)}` : "0.00"}
+                                  </div>
                                 </div>
                               </div>
                             </div>
                           </div>
                         </div>
 
-                        <div className="bg-white/5 border border-white/10 rounded-xl p-3 sm:p-4 min-h-[100px] sm:min-h-[150px]">
-                          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 h-full">
-                            <div className="w-full sm:w-auto flex-1">
+                        <div className="bg-white/5 border border-white/10 rounded-xl p-2.5 sm:p-4 min-h-[88px] sm:min-h-[150px]">
+                          <div className="flex items-start justify-between gap-3 h-full">
+                            <div className="flex-1 min-w-[150px] max-w-[65%]">
                               <div className="text-xs text-white/60 mb-2">To</div>
                               <button
                                 type="button"
                                 onClick={() => openTokenSelector("to")}
-                                className="w-full sm:w-auto flex items-center gap-3 rounded-lg px-2 py-1.5 text-left transition hover:bg-white/10"
+                                className="flex w-full sm:w-auto items-center gap-3 rounded-lg px-2 py-1.5 text-left transition hover:bg-white/10"
                               >
                                 <TokenAvatar
                                   token={toToken}
@@ -718,18 +717,20 @@ export default function SwapPage() {
                               </button>
                             </div>
 
-                            <div className="w-full sm:w-auto text-left sm:text-right self-end sm:self-auto">
-                              <input
-                                type="text"
-                                inputMode="decimal"
-                                value={toAmount}
-                                onChange={(e) => handleToAmountChange(e.target.value)}
-                                placeholder="0"
-                                className="w-full sm:w-28 text-left sm:text-right text-base sm:text-lg font-semibold bg-transparent outline-none text-white"
-                              />
-                              <div className="text-xs text-white/60 text-left sm:text-right mt-1">
-                                <div className={`truncate ${formattedToUsd ? "text-white/80" : "text-white/40"}`}>
-                                  {formattedToUsd ? `~$${withEllipsis(formattedToUsd)}` : "0.00"}
+                            <div className="ml-auto flex w-auto min-w-[96px] max-w-[35%] flex-col items-end gap-1 text-right">
+                              <div className="mt-7 flex flex-col items-end gap-1">
+                                <input
+                                  type="text"
+                                  inputMode="decimal"
+                                  value={toAmount}
+                                  onChange={(e) => handleToAmountChange(e.target.value)}
+                                  placeholder="0"
+                                  className="w-[110px] sm:w-28 text-right text-sm sm:text-lg font-semibold bg-transparent outline-none text-white"
+                                />
+                                <div className="text-[11px] sm:text-xs text-white/60">
+                                  <div className={`truncate ${formattedToUsd ? "text-white/80" : "text-white/40"}`}>
+                                    {formattedToUsd ? `~$${withEllipsis(formattedToUsd)}` : "0.00"}
+                                  </div>
                                 </div>
                               </div>
                             </div>
@@ -742,10 +743,9 @@ export default function SwapPage() {
                         type="button"
                         aria-label="swap"
                         onClick={handleSwapFields}
-                        className="absolute left-1/2 top-1/2 z-10 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full shadow-md flex items-center justify-center w-6 h-6 p-1 sm:w-8 sm:h-8 sm:p-1.5 hover:bg-primary/20"
-                        style={{ transform: "translate(-50%, -50%)" }}
+                        className="absolute left-1/2 top-1/2 z-10 flex h-9 w-9 sm:h-11 sm:w-11 -translate-x-1/2 -translate-y-1/2 transform items-center justify-center rounded-full border border-white/20 bg-white/10 p-2 sm:p-2.5 shadow-md backdrop-blur-sm hover:bg-primary/20"
                       >
-                        <AiOutlineSwap className="w-3 h-3 text-white rotate-90 sm:w-3.5 sm:h-3.5" />
+                        <AiOutlineSwap className="h-4 w-4 text-white rotate-90 sm:h-5 sm:w-5" />
                       </button>
 
                     </div>
