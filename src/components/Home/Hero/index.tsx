@@ -1,11 +1,11 @@
-import React from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import BuyCrypto from './buy-form'
 import SellCrypto from './sell-form'
 import CardSlider from './slider'
-import { useEffect, useRef, useState, useCallback } from 'react'
 import { Icon } from '@iconify/react/dist/iconify.js'
 import BrandLogo from '../BrandLogo'
+import { Link } from 'react-router-dom'
 
 const Hero = () => {
   const [isBuying, setIsBuyingOpen] = useState(false)
@@ -69,23 +69,26 @@ const Hero = () => {
               <p className='text-white'>Trade cryptocurrencies with ease, security, and advanced features on our cutting-edge platform.</p>
             </div>
             <div className='flex items-center md:justify-start justify-center gap-8'>
-              <a href={"/swap"}
-                className='bg-primary hover:bg-primary/80 flex items-center gap-2 border border-primary rounded-lg font-semibold text-background py-3 px-7 cursor-pointer'>
+              <Link
+                to='/swap'
+                className='bg-primary hover:bg-primary/80 flex items-center gap-2 border border-primary rounded-lg font-semibold text-background py-3 px-7 cursor-pointer'
+              >
                 SWAP NOW
-                <img src={"/images/icons/icon-arrow.svg"} alt='arrow-icon' width={20} height={20} />
-              </a>
+                <img src={'/images/icons/icon-arrow.svg'} alt='arrow-icon' width={20} height={20} />
+              </Link>
             </div>
           </motion.div>
           <motion.div
             {...rightAnimation}
             className=''>
             <div className='w-full h-full'>
-              <img
-                src='/images/hero/hero-banner-img.png'
-                alt='Banner'
-                width={584}
-                height={582}
-                className='w-full h-full'
+              <video
+                src='/bg3.webm'
+                autoPlay
+                muted
+                loop
+                playsInline
+                className='w-full h-full object-cover'
               />
             </div>
           </motion.div>

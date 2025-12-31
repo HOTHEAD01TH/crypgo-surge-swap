@@ -1,8 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const Logo: React.FC = () => {
   return (
-    <a href="/">
+    <Link to="/" aria-label="Go to home" className="inline-flex">
       <img
         src="/images/logo/logo.svg"
         alt="logo"
@@ -10,7 +11,7 @@ const Logo: React.FC = () => {
         height={32}
         style={{ width: "auto", height: "auto" }}
       />
-    </a>
+    </Link>
   );
 };
 

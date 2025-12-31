@@ -1,4 +1,5 @@
 import React from "react"
+import { Link } from "react-router-dom"
 const Platform = () => {
   return (
     <section className='md:pt-44 sm:pt-24 pt-12 relative z-1'>
@@ -14,12 +15,12 @@ const Platform = () => {
           </div>
           <div className='lg:col-span-4 col-span-12'>
             <div className='flex lg:justify-end lg:mt-0 mt-7 justify-center'>
-              <a
-                href='/swap'
+              <Link
+                to='/swap'
                 className='flex items-center gap-2.5 text-background bg-primary hover:bg-primary/80 border border-primary py-3 px-5 rounded-lg sm:text-21 text-lg font-medium'>
                 swap now
                 <img src={"/images/icons/icon-arrow.svg"} alt="icon" width={20} height={20} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
