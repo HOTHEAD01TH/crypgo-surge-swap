@@ -1,15 +1,12 @@
 // src/pages/Swap.jsx
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   FiSettings,
   FiFileText,
-  FiBell,
   FiChevronLeft,
   FiChevronDown,
   FiSearch,
-  FiUser,
-  FiMoreHorizontal,
   FiX
 } from "react-icons/fi";
 import {
@@ -23,6 +20,7 @@ import { IoWallet } from "react-icons/io5";
 import { RiMoneyDollarCircleLine } from "react-icons/ri";
 
 import { useDynamicContext } from "@dynamic-labs/sdk-react-core";
+import MobileBottomNav from "../components/Layout/MobileBottomNav";
 import bitcoinIcon from "../assets/coins/bitcoin.svg";
 import bnbIcon from "../assets/coins/bnb.svg";
 import chainlinkIcon from "../assets/coins/chainlink.svg";
@@ -51,49 +49,49 @@ import cardanoIcon from "../assets/coins/cardano.svg";
 import bitcoinCashIcon from "../assets/coins/bitcoin-cash.svg";
 import avalancheIcon from "../assets/coins/avalanche-avax.svg";
 import arbitrumIcon from "../assets/coins/arbitrum-arb.svg";
-import akashIcon from "../assets/coins/akash.svg"
-import auroraIcon from "../assets/coins/aurora.svg"
-import baseIcon from "../assets/coins/base.svg"
-import berachainIcon from "../assets/coins/berachain.svg"
-import bitsongIcon from "../assets/coins/bitsong.svg"
-import blastIcon from "../assets/coins/blast.svg"
-import bobaIcon from "../assets/coins/boba.svg"
-import chihuahuaIcon from "../assets/coins/chihuahua.svg"
-import comdexIcon from "../assets/coins/comdex.svg"
-import cronosIcon from "../assets/coins/cronos.svg"
-import cryptoorgIcon from "../assets/coins/cryptoorg.svg"
-import dydxIcon from "../assets/coins/dydx.svg"
-import injectiveIcon from "../assets/coins/injective.svg"
-import junoIcon from "../assets/coins/juno.svg"
-import kiIcon from "../assets/coins/ki.svg"
-import kujiraIcon from "../assets/coins/kujira.svg"
-import lineaIcon from "../assets/coins/lineaa.svg"
-import litecoinIcon from "../assets/coins/litecoin.svg"
-import lumanetworkIcon from "../assets/coins/lumanetwork.svg"
-import mayachainIcon from "../assets/coins/mayachain.svg"
-import metisIcon from "../assets/coins/metis.svg"
-import modeIcon from "../assets/coins/mode.svg"
-import moonbeamIcon from "../assets/coins/moonbeam.svg"
-import moonriverIcon from "../assets/coins/moonriver.svg"
-import neutronIcon from "../assets/coins/neutron.svg"
-import nobleIcon from "../assets/coins/noble.svg"
-import okxchainIcon from "../assets/coins/okxchain.svg"
-import optimismIcon from "../assets/coins/optimismm.svg"
-import persistenceIcon from "../assets/coins/persistence.svg"
-import regennetworkIcon from "../assets/coins/regennetwork.svg"
-import secretIcon from "../assets/coins/secret.svg"
-import sentinalIcon from "../assets/coins/sentinal.svg"
-import sonicIcon from "../assets/coins/sonic.svg"
-import stargazeIcon from "../assets/coins/stargaze.svg"
-import strideIcon from "../assets/coins/stride.svg"
-import starknetIcon from "../assets/coins/starknet.svg"
-import taikoIcon from "../assets/coins/taiko.svg"
-import terraIcon from "../assets/coins/terra2.0.svg"
-import thorchainIcon from "../assets/coins/thorchainn.svg"
-import unichainIcon from "../assets/coins/unichain.svg"
-import xlayerIcon from "../assets/coins/xlayer.svg"
-import xrplIcon from "../assets/coins/xrpl.svg"
-import zoraIcon from "../assets/coins/zora.svg"
+import akashIcon from "../assets/coins/akash.svg";
+import auroraIcon from "../assets/coins/aurora.svg";
+import baseIcon from "../assets/coins/base.svg";
+import berachainIcon from "../assets/coins/berachain.svg";
+import bitsongIcon from "../assets/coins/bitsong.svg";
+import blastIcon from "../assets/coins/blast.svg";
+import bobaIcon from "../assets/coins/boba.svg";
+import chihuahuaIcon from "../assets/coins/chihuahua.svg";
+import comdexIcon from "../assets/coins/comdex.svg";
+import cronosIcon from "../assets/coins/cronos.svg";
+import cryptoorgIcon from "../assets/coins/cryptoorg.svg";
+import dydxIcon from "../assets/coins/dydx.svg";
+import injectiveIcon from "../assets/coins/injective.svg";
+import junoIcon from "../assets/coins/juno.svg";
+import kiIcon from "../assets/coins/ki.svg";
+import kujiraIcon from "../assets/coins/kujira.svg";
+import lineaIcon from "../assets/coins/lineaa.svg";
+import litecoinIcon from "../assets/coins/litecoin.svg";
+import lumanetworkIcon from "../assets/coins/lumanetwork.svg";
+import mayachainIcon from "../assets/coins/mayachain.svg";
+import metisIcon from "../assets/coins/metis.svg";
+import modeIcon from "../assets/coins/mode.svg";
+import moonbeamIcon from "../assets/coins/moonbeam.svg";
+import moonriverIcon from "../assets/coins/moonriver.svg";
+import neutronIcon from "../assets/coins/neutron.svg";
+import nobleIcon from "../assets/coins/noble.svg";
+import okxchainIcon from "../assets/coins/okxchain.svg";
+import optimismIcon from "../assets/coins/optimismm.svg";
+import persistenceIcon from "../assets/coins/persistence.svg";
+import regennetworkIcon from "../assets/coins/regennetwork.svg";
+import secretIcon from "../assets/coins/secret.svg";
+import sentinalIcon from "../assets/coins/sentinal.svg";
+import sonicIcon from "../assets/coins/sonic.svg";
+import stargazeIcon from "../assets/coins/stargaze.svg";
+import strideIcon from "../assets/coins/stride.svg";
+import starknetIcon from "../assets/coins/starknet.svg";
+import taikoIcon from "../assets/coins/taiko.svg";
+import terraIcon from "../assets/coins/terra2.0.svg";
+import thorchainIcon from "../assets/coins/thorchainn.svg";
+import unichainIcon from "../assets/coins/unichain.svg";
+import xlayerIcon from "../assets/coins/xlayer.svg";
+import xrplIcon from "../assets/coins/xrpl.svg";
+import zoraIcon from "../assets/coins/zora.svg";
 import { formatEther } from "viem";
 
 const PRICE_CACHE_KEY = "swap:tokenPrices";
@@ -187,6 +185,14 @@ const CHAIN_ICON_MAP = TOKEN_OPTIONS.reduce((acc, token) => {
   return acc;
 }, {});
 
+const DEFAULT_FROM_TOKEN = TOKEN_OPTIONS.find(
+  (token) => token.symbol === "ETH" && token.chain === "Ethereum"
+);
+const DEFAULT_TO_TOKEN = TOKEN_OPTIONS.find(
+  (token) => token.symbol === "USDT" && token.chain === "Ethereum"
+);
+const DEFAULT_PRIORITY_TOKENS = ["ETH", "USDT", "BTC"];
+
 function formatUsd(value) {
   if (value == null || Number.isNaN(value)) return null;
   const abs = Math.abs(value);
@@ -249,6 +255,7 @@ function normalizeWalletBalance(balance) {
 
 export default function SwapPage() {
   const location = useLocation();
+  const navigate = useNavigate();
   const { primaryWallet, setShowAuthFlow } = useDynamicContext();
   const [hasManualDisconnect, setHasManualDisconnect] = useState(false);
 
@@ -265,8 +272,8 @@ export default function SwapPage() {
   const [tab, setTab] = useState("swap");
   const [fromAmount, setFromAmount] = useState("");
   const [toAmount, setToAmount] = useState("");
-  const [fromToken, setFromToken] = useState(null);
-  const [toToken, setToToken] = useState(null);
+  const [fromToken, setFromToken] = useState(DEFAULT_FROM_TOKEN ?? null);
+  const [toToken, setToToken] = useState(DEFAULT_TO_TOKEN ?? null);
   const [selectingField, setSelectingField] = useState(null); // "from" | "to" | null
   const [tokenSearch, setTokenSearch] = useState("");
   const [prices, setPrices] = useState({});
@@ -514,6 +521,13 @@ export default function SwapPage() {
   }, [primaryWallet]);
 
   useEffect(() => {
+    if (location.state?.openSettings) {
+      setOpenSettings(true);
+      navigate(location.pathname, { replace: true });
+    }
+  }, [location, navigate]);
+
+  useEffect(() => {
     if (helperVisible && toAmountValue != null && !isToAmountManual) {
       setToAmount(toAmountValue.toFixed(6));
     } else if (!helperVisible && !isToAmountManual && toAmount !== "") {
@@ -743,7 +757,7 @@ export default function SwapPage() {
                         type="button"
                         aria-label="swap"
                         onClick={handleSwapFields}
-                        className="absolute left-1/2 top-1/2 z-10 flex h-9 w-9 sm:h-11 sm:w-11 -translate-x-1/2 -translate-y-1/2 transform items-center justify-center rounded-full border border-white/20 bg-white/10 p-2 sm:p-2.5 shadow-md backdrop-blur-sm hover:bg-primary/20"
+                        className="absolute left-1/2 top-1/2 z-10 flex h-9 w-9 sm:h-11 sm:w-11 -translate-x-1/2 -translate-y-1/2 transform items-center justify-center rounded-full border border-white/20 bg-[#11182c] p-2 sm:p-2.5 shadow-md hover:bg-[#1a233d]"
                       >
                         <AiOutlineSwap className="h-4 w-4 text-white rotate-90 sm:h-5 sm:w-5" />
                       </button>
@@ -983,51 +997,7 @@ export default function SwapPage() {
         </div>
       </main>
 
-      {/* MOBILE BOTTOM NAV */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#080814]/95 backdrop-blur-sm shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
-        <div className="flex items-center justify-between px-2 py-3 text-[10px] sm:text-[11px] font-medium text-white/60">
-          <Link
-            to="/swap"
-            className={`flex flex-col items-center gap-1 flex-1 transition ${location.pathname === '/swap' ? 'text-primary' : 'text-white/60'}`}
-          >
-            <AiOutlineSwap className="w-5 h-5" />
-            <span>Swap</span>
-          </Link>
-
-          <Link
-            to="/leaderboard"
-            className={`flex flex-col items-center gap-1 flex-1 transition ${location.pathname === '/leaderboard' ? 'text-primary' : 'text-white/60'}`}
-          >
-            <MdOutlineLeaderboard className="w-5 h-5" />
-            <span>Leaderboard</span>
-          </Link>
-
-          <Link
-            to="/affiliate"
-            className={`flex flex-col items-center gap-1 flex-1 transition ${location.pathname === '/affiliate' ? 'text-primary' : 'text-white/60'}`}
-          >
-            <RiMoneyDollarCircleLine className="w-5 h-5" />
-            <span>Affiliate</span>
-          </Link>
-
-          <Link
-            to="/profile"
-            className={`flex flex-col items-center gap-1 flex-1 transition ${location.pathname === '/profile' ? 'text-primary' : 'text-white/60'}`}
-          >
-            <FiUser className="w-5 h-5" />
-            <span>Profile</span>
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setOpenSettings(true)}
-            className="flex flex-col items-center gap-1 flex-1 text-white/60"
-          >
-            <FiSettings className="w-5 h-5" />
-            <span>Settings</span>
-          </button>
-        </div>
-      </nav>
+      <MobileBottomNav onOpenSettings={() => setOpenSettings(true)} />
 
       {/* SETTINGS MODAL */}
       {openSettings && (
@@ -1288,12 +1258,24 @@ function TokenSelector({
   onSearch
 }) {
   const title = context === "from" ? "Swap Source" : "Swap Destination";
-  const featured = allTokens.slice(0, 6);
+  const priorityMap = new Map();
+  DEFAULT_PRIORITY_TOKENS.forEach((symbol) => {
+    if (!priorityMap.has(symbol)) {
+      const match = allTokens.find((token) => token.symbol === symbol);
+      if (match) {
+        priorityMap.set(symbol, match);
+      }
+    }
+  });
+  const priorityTokens = Array.from(priorityMap.values());
+  const seen = new Set(priorityTokens.map((token) => `${token.symbol}-${token.chain}`));
+  const fallbackTokens = allTokens.filter((token) => !seen.has(`${token.symbol}-${token.chain}`));
+  const featured = [...priorityTokens, ...fallbackTokens].slice(0, 6);
   const remaining = Math.max(allTokens.length - featured.length, 0);
   const isAllActive = searchTerm.trim() === "";
 
   return (
-    <div className="flex flex-col gap-4 px-4 sm:px-6 py-4 sm:py-6 h-[400px] sm:h-[460px] md:h-[520px] max-h-[75vh]">
+    <div className="flex flex-col gap-2 px-2 sm:px-5 py-2 sm:py-5 h-[420px] sm:h-[460px] md:h-[520px] max-h-[75vh]">
       <div className="flex items-center gap-3 flex-shrink-0">
         <button
           type="button"
@@ -1307,17 +1289,17 @@ function TokenSelector({
         <div className="w-9" />
       </div>
 
-      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 flex-shrink-0">
+      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 flex-shrink-0">
         <button
           type="button"
           onClick={() => onSearch("")}
-          className={`rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition ${
+          className={`rounded-full px-2 sm:px-3.5 py-1.5 sm:py-1.5 text-[10px] sm:text-[11px] font-medium transition ${
             isAllActive
               ? "bg-primary/20 text-primary border border-primary/30"
               : "bg-white/5 border border-white/10 text-white/60 hover:text-primary hover:border-primary/30"
           }`}
         >
-          All
+          All Tokens
         </button>
 
         {featured.map((token) => (
@@ -1330,7 +1312,7 @@ function TokenSelector({
           >
             <TokenAvatar
               token={token}
-              size="sm"
+              size="xs"
               active={selectedToken?.symbol === token.symbol && selectedToken?.chain === token.chain}
             />
           </button>
@@ -1354,13 +1336,13 @@ function TokenSelector({
           value={searchTerm}
           onChange={(e) => onSearch(e.target.value)}
           placeholder="Search Token"
-          className="w-full rounded-full border border-white/10 bg-white/5 py-3 pl-12 pr-4 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white/10"
+          className="w-full rounded-full border border-white/10 bg-white/5 py-2 pl-10 pr-4 text-[13px] text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white/10"
         />
       </div>
 
       <div className="flex-1 overflow-hidden rounded-2xl border border-white/10 bg-white/5 min-h-0">
-        <div className="px-3 sm:px-4 pt-3 sm:pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-white/60">Select Token</div>
-        <div className="h-full overflow-y-auto divide-y divide-white/10 pr-1 pb-8">
+        <div className="px-3 sm:px-4 pt-2 sm:pt-3 pb-1 text-[9px] sm:text-xs font-semibold uppercase tracking-wide text-white/60">Choose Token</div>
+        <div className="h-full overflow-y-auto divide-y divide-white/10 pr-1 pb-4">
           {tokens.length === 0 ? (
             <div className="py-6 text-center text-sm text-white/60">No tokens match your search.</div>
           ) : (
@@ -1368,20 +1350,21 @@ function TokenSelector({
               <button
                 key={`${token.symbol}-${token.chain}`}
                 onClick={() => onSelect(token)}
-                className={`w-full flex items-center gap-3 px-4 py-3 text-left transition hover:bg-white/10 last:mb-3 ${
+                className={`w-full flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 text-left transition hover:bg-white/10 last:mb-1 ${
                   selectedToken?.symbol === token.symbol && selectedToken?.chain === token.chain ? "bg-white/10" : ""
                 }`}
               >
                 <TokenAvatar
                   token={token}
+                  size="xs"
                   active={selectedToken?.symbol === token.symbol && selectedToken?.chain === token.chain}
                 />
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-white">{token.symbol}</span>
-                    <span className="text-xs text-white/60">{token.chain}</span>
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="font-semibold text-white text-[11px] sm:text-sm">{token.symbol}</span>
+                    <span className="text-[9px] sm:text-[11px] text-white/60">{token.chain}</span>
                   </div>
-                  <div className="text-xs text-white/60 truncate">{token.name}</div>
+                  <div className="text-[9px] sm:text-[11px] text-white/60 truncate">{token.name}</div>
                 </div>
               </button>
             ))
